@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design Tokens ─────────────────────────────────────────────────────── */
+:root {
+  --bg-primary:       #03080e;
+  --bg-secondary:     #070d18;
+  --bg-card:          #0b1422;
+  --bg-card-hover:    #101c30;
+  --border:           #1a2d45;
+  --border-subtle:    #0f1c2d;
+  --accent-teal:      #00c9a7;
+  --accent-teal-dim:  rgba(0, 201, 167, 0.12);
+  --accent-amber:     #f59e0b;
+  --accent-amber-dim: rgba(245, 158, 11, 0.12);
+  --accent-blue:      #3b82f6;
+  --accent-violet:    #8b5cf6;
+  --accent-red:       #ef4444;
+  --text-primary:     #dde6f0;
+  --text-secondary:   #8ba3bd;
+  --text-muted:       #3f5870;
+  --font-syne:        'Syne', sans-serif;
+  --font-dm:          'DM Sans', sans-serif;
+  --font-mono:        'Space Mono', monospace;
+}
+
+/* ─── Reset & Base ──────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-dm);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Leaflet Overrides ─────────────────────────────────────────────────── */
+.leaflet-container {
+  background: #020609 !important;
+  font-family: var(--font-mono) !important;
+  cursor: crosshair !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 201, 167, 0.08) !important;
+  padding: 0 !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+}
+
+.leaflet-popup-tip-container { display: none; }
+
+.leaflet-control-zoom {
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.leaflet-control-zoom a {
+  background: var(--bg-card) !important;
+  color: var(--text-secondary) !important;
+  border-color: var(--border) !important;
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  font-size: 16px !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: var(--bg-card-hover) !important;
+  color: var(--accent-teal) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(3, 8, 14, 0.7) !important;
+  color: var(--text-muted) !important;
+  font-size: 9px !important;
+}
+
+.leaflet-control-attribution a { color: var(--text-muted) !important; }
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────── */
+.custom-scrollbar { overflow-y: auto; }
+.custom-scrollbar::-webkit-scrollbar { width: 3px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-teal);
+}
+
+/* ─── Animations ────────────────────────────────────────────────────────── */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(0, 201, 167, 0.5); }
+  70%  { box-shadow: 0 0 0 8px rgba(0, 201, 167, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 201, 167, 0); }
+}
+
+@keyframes scanline {
+  0%   { opacity: 0; transform: translateY(0); }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(100%); }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position:  200% 0; }
+}
+
+.animate-fade-in-up { animation: fade-in-up 0.35s ease forwards; }
+.animate-pulse-ring  { animation: pulse-ring 2s infinite; }
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-card) 0%,
+    var(--border)  50%,
+    var(--bg-card) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
+
+/* ─── Grid Background ───────────────────────────────────────────────────── */
+.dot-grid {
+  background-image: radial-gradient(
+    circle,
+    rgba(26, 45, 69, 0.6) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+/* ─── Input Placeholder ─────────────────────────────────────────────────── */
+input::placeholder { color: var(--text-muted); }
+input:focus { outline: none; }
